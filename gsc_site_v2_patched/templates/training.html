@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row animate__animated animate__fadeIn">
+        <div class="col-12 text-center mb-5">
+            <h6 class="text-primary fw-bold text-uppercase tracking-widest">GSC Training Academy</h6>
+            <h1 class="display-4 fw-bold text-white">Professional <span class="text-warning">Certification</span></h1>
+            <p class="text-white-50">UK-standard auditor training paths designed for industrial excellence.</p>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="glass-card overflow-hidden h-100 border-0 shadow-lg">
+                <div style="height: 160px; background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('{{ url_for('static', filename='images/iso-9001.jpg') }}') center/cover;">
+                    <div class="p-3 text-end">
+                        <span class="badge bg-warning text-dark px-3 rounded-pill">IRCA Certified Path</span>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h4 class="fw-bold text-white">ISO 9001:2015</h4>
+                    <p class="text-white-50 small mb-4">Quality Management Systems. Focus on risk-based thinking and process optimization.</p>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-light btn-sm text-start"><i class="fas fa-info-circle me-2"></i> Awareness (1 Day)</button>
+                        <button class="btn btn-outline-light btn-sm text-start"><i class="fas fa-user-check me-2"></i> Internal Auditor (2 Days)</button>
+                        <button class="btn btn-warning btn-sm fw-bold text-dark"><i class="fas fa-star me-2"></i> Lead Auditor (5 Days)</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="glass-card overflow-hidden h-100 border-0 shadow-lg">
+                <div style="height: 160px; background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('{{ url_for('static', filename='images/ISO-45001.jpg') }}') center/cover;">
+                    <div class="p-3 text-end">
+                        <span class="badge bg-danger text-white px-3 rounded-pill">Safety Standard</span>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h4 class="fw-bold text-white">ISO 45001:2018</h4>
+                    <p class="text-white-50 small mb-4">Occupational Health & Safety. Essential for site inspections and high-risk environments.</p>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-light btn-sm text-start"><i class="fas fa-info-circle me-2"></i> Awareness (1 Day)</button>
+                        <button class="btn btn-outline-light btn-sm text-start"><i class="fas fa-user-check me-2"></i> Internal Auditor (3 Days)</button>
+                        <button class="btn btn-warning btn-sm fw-bold text-dark"><i class="fas fa-star me-2"></i> Lead Auditor (5 Days)</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="glass-card overflow-hidden h-100 border-0 shadow-lg">
+                <div style="height: 160px; background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('{{ url_for('static', filename='images/iso-14001.jpg') }}') center/cover;">
+                    <div class="p-3 text-end">
+                        <span class="badge bg-success text-white px-3 rounded-pill">Sustainability</span>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h4 class="fw-bold text-white">ISO 14001:2015</h4>
+                    <p class="text-white-50 small mb-4">Environmental Management. Crucial for compliance in mining and chemical sectors.</p>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-light btn-sm text-start"><i class="fas fa-info-circle me-2"></i> Awareness (1 Day)</button>
+                        <button class="btn btn-outline-light btn-sm text-start"><i class="fas fa-user-check me-2"></i> Internal Auditor (2 Days)</button>
+                        <button class="btn btn-warning btn-sm fw-bold text-dark"><i class="fas fa-star me-2"></i> Lead Auditor (5 Days)</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row py-5 animate__animated animate__fadeInUp">
+        <div class="col-12 text-center">
+            <a href="/contact" class="btn btn-warning btn-lg px-5 py-3 rounded-pill fw-bold shadow-gold-glow animate__pulse animate__infinite">
+                <i class="fas fa-calendar-check me-2"></i>BOOK YOUR TRAINING
+            </a>
+            <p class="text-white-50 mt-3 small">Customized corporate training packages available for site-wide teams.</p>
+        </div>
+    </div>
+
+    <div class="glass-card p-5 mt-4 animate__animated animate__fadeInUp border-primary border-opacity-10">
+        <div class="row align-items-center">
+            <div class="col-md-8 text-center text-md-start">
+                <h3 class="fw-bold text-warning mb-2">Integrated Management Systems (IMS)</h3>
+                <p class="text-white-50 mb-0">Combine ISO 9001, 14001, and 45001 into a single streamlined audit process.</p>
+            </div>
+            <div class="col-md-4 text-md-end mt-4 mt-md-0">
+                <button class="btn btn-primary px-5 py-3 rounded-pill fw-bold shadow-sm">Request In-House Training</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-outline-light { border-color: rgba(255,255,255,0.1); background: rgba(255,255,255,0.02); color: white; }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.1); border-color: var(--primary-glow); color: var(--primary-glow); }
+    .tracking-widest { letter-spacing: 0.3rem; font-size: 0.8rem; }
+    .glass-card { border: 1px solid rgba(255,255,255,0.1); transition: 0.4s ease; background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); }
+    .glass-card:hover { transform: translateY(-10px); border-color: rgba(255, 193, 7, 0.3); }
+
+    /* The Sexy Glow */
+    .shadow-gold-glow {
+        box-shadow: 0 0 15px rgba(255, 193, 7, 0.3);
+        transition: 0.3s;
+    }
+    .shadow-gold-glow:hover {
+        box-shadow: 0 0 30px rgba(255, 193, 7, 0.6);
+        transform: scale(1.05);
+    }
+</style>
+
+{% endblock %}

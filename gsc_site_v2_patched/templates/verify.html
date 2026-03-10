@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="glass-card p-5 text-center mb-4 animate__animated animate__fadeIn">
+                <h2 class="text-white mb-4 fw-bold">Certificate Verification Portal</h2>
+                <p class="text-white-50">Enter the unique GSC Certificate Number to verify its status in our global registry.</p>
+
+                <form action="{{ url_for('verify') }}" method="POST" class="mt-4">
+                    <div class="input-group mb-3 shadow-lg rounded-pill overflow-hidden">
+                        <input type="text" name="cert_no" class="form-control form-control-lg bg-dark text-white border-0 ps-4 shadow-none"
+                               style="background: rgba(0,0,0,0.3) !important;"
+                               placeholder="e.g. GSC-2603-1234" value="{{ query if query else '' }}" required>
+                        <button class="btn btn-warning px-4 fw-bold" type="submit">VERIFY NOW</button>
+                    </div>
+                </form>
+            </div>
+
+            {% if result %}
+                {% set status_color = 'success' if result.status == 'Valid' else 'danger' if result.status == 'Expired' else 'warning' %}
+
+                <div class="glass-card p-4 border-{{ status_color }} animate__animated animate__zoomIn"
+                     style="background: rgba(255, 255, 255, 0.05); border-left: 5px solid; border-color: var(--bs-{{ status_color }}) !important;">
+
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="status-icon bg-{{ status_color }} me-3 rounded-circle d-flex align-items-center justify-content-center shadow-lg" style="width: 60px; height: 60px;">
+                            <i class="fas {% if result.status == 'Valid' %}fa-check-circle{% else %}fa-exclamation-circle{% endif %} text-white fa-2x"></i>
+                        </div>
+                        <div>
+                            <h3 class="m-0 text-{{ status_color }} fw-bold">CERTIFICATE {{ (result.status or 'Status Unknown') | upper }}</h3>
+                            <small class="text-white-50">Global Registry Check: {{ now.strftime('%d %B %Y') }}</small>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-borderless text-white mb-0">
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold text-white-50 py-2" style="width: 35%;">Client Name:</td>
+                                    <td class="py-2 text-uppercase">{{ result.company }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold text-white-50 py-2">Standard:</td>
+                                    <td class="py-2"><span class="badge bg-primary px-3">{{ result.standard or '—' }}</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold text-white-50 py-2">Registration No:</td>
+                                    <td class="py-2 text-warning fw-bold">{{ result.cert_no }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold text-white-50 py-2">Issue Date:</td>
+                                    <td class="py-2">{{ result.issue_date or '—' }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold text-white-50 py-2">Expiry Date:</td>
+                                    <td class="py-2">{{ result.expiry_date or '—' }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <p class="small text-white-50">
+                        <i class="fas fa-shield-alt me-1"></i> This is a secure, real-time verification from GSC Global Standards Certification.
+                    </p>
+                </div>
+
+            {% elif query %}
+                <div class="glass-card p-5 border-danger text-center animate__animated animate__shakeX"
+                     style="background: rgba(220, 53, 69, 0.05); border: 1px solid rgba(220, 53, 69, 0.3);">
+                    <i class="fas fa-search-minus text-danger fa-4x mb-3"></i>
+                    <h3 class="text-danger fw-bold">RECORD NOT FOUND</h3>
+                    <p class="text-white-50">The certificate number <strong class="text-white">{{ query }}</strong> was not found in our international database.</p>
+                    <a href="{{ url_for('verify') }}" class="btn btn-outline-light btn-sm rounded-pill px-4 mt-2">Try Again</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

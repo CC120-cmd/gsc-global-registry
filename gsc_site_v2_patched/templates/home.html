@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5 animate__animated animate__fadeIn">
+
+    <div class="glass-card mb-5 overflow-hidden position-relative" style="min-height: 550px; border: 1px solid rgba(255, 193, 7, 0.2);">
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+                    background: url('{{ url_for('static', filename='images/global-hub.jpg') }}') center/cover;
+                    opacity: 0.15; z-index: 1;"></div>
+
+        <div class="position-relative p-5 h-100 d-flex flex-column align-items-center justify-content-center text-center" style="z-index: 2;">
+            <img src="{{ url_for('static', filename='images/gsc_logo.jpg') }}"
+                 alt="GSC Global Logo" class="mb-4 animate__animated animate__zoomIn" style="height: 180px; filter: drop-shadow(0 0 15px rgba(255, 193, 7, 0.4));">
+
+            <h1 class="display-3 fw-bold mb-3 text-white">GSC <span style="color: #FFC107;">GLOBAL</span></h1>
+            <p class="lead mb-5 col-md-8 text-white-50">
+                The gold standard in industrial certification. We provide unalterable,
+                encrypted verification for mining, energy, and global logistics.
+            </p>
+            <div class="d-flex gap-3 mt-2">
+                <a href="/verify" class="btn btn-warning btn-lg px-5 rounded-pill fw-bold" style="background: linear-gradient(45deg, #FFC107, #FFD700); border: none; color: #070d19;">Verify Certificate</a>
+                <a href="/register" class="btn btn-outline-light btn-lg px-5 rounded-pill">Registry Records</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-12 text-center mb-2">
+            <h2 class="fw-bold">Our <span class="text-primary">Core Services</span></h2>
+            <hr class="mx-auto border-primary opacity-50" style="width: 50px; border-width: 3px;">
+        </div>
+
+        <div class="col-md-4">
+            <div class="glass-card h-100 overflow-hidden shadow-hover">
+                <div style="height: 200px; background: url('{{ url_for('static', filename='images/iso-9001.jpg') }}') center/cover;"></div>
+                <div class="p-4">
+                    <h5 class="fw-bold mb-3" style="color: #FFC107;">ISO 9001: Quality</h5>
+                    <p class="small text-white-50">Precision auditing for automated manufacturing and industrial operations.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="glass-card h-100 overflow-hidden shadow-hover">
+                <div style="height: 200px; background: url('{{ url_for('static', filename='images/site-audit.jpg') }}') center/cover;"></div>
+                <div class="p-4">
+                    <h5 class="fw-bold mb-3" style="color: #FFC107;">On-Site Audits</h5>
+                    <p class="small text-white-50">Rigorous field inspections for mining sites and heavy infrastructure projects.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="glass-card h-100 overflow-hidden shadow-hover">
+                <div style="height: 200px; background: url('{{ url_for('static', filename='images/iso-22000.jpg') }}') center/cover;"></div>
+                <div class="p-4">
+                    <h5 class="fw-bold mb-3" style="color: #FFC107;">ISO 22000: Safety</h5>
+                    <p class="small text-white-50">Expert laboratory testing and food safety compliance for industrial catering.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-card p-0 overflow-hidden mb-5">
+        <div class="row g-0">
+            <div class="col-md-6 d-none d-md-block" style="background: url('{{ url_for('static', filename='images/iso-14001.jpg') }}') center/cover;">
+                <div class="h-100 w-100 p-5 d-flex align-items-end" style="background: linear-gradient(to top, rgba(7,13,25,0.9), transparent);">
+                    <div>
+                        <h3 class="fw-bold">Environmental Integrity</h3>
+                        <p class="text-white-50">Ensuring 100% compliance with ISO 14001 standards.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 p-5">
+                <h3 class="fw-bold mb-4">Inquire About <span class="text-primary">Certification</span></h3>
+                <form action="/contact" method="POST">
+                    <input type="text" name="company" class="form-control bg-transparent text-white border-secondary mb-3 shadow-none" placeholder="Company Name" required>
+                    <input type="email" name="email" class="form-control bg-transparent text-white border-secondary mb-3 shadow-none" placeholder="Official Email" required>
+                    <textarea name="message" class="form-control bg-transparent text-white border-secondary mb-4 shadow-none" rows="3" placeholder="Describe the audit or certification service you require..." required></textarea>
+                    <button type="submit" class="btn btn-primary w-100 rounded-pill">Request Audit Details</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .shadow-hover {
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .shadow-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 30px rgba(255, 193, 7, 0.15);
+        border: 1px solid rgba(255, 193, 7, 0.4) !important;
+    }
+</style>
+{% endblock %}

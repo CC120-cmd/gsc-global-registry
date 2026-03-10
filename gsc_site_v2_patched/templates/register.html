@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5 animate__animated animate__fadeIn">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="glass-card p-4 p-md-5">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
+                    <div>
+                        <h2 class="fw-bold mb-1">Certified Companies Register</h2>
+                        <p class="text-white-50 mb-0">Public registry view (read-only).</p>
+                    </div>
+                    <div class="mt-3 mt-md-0">
+                        <a href="/verify" class="btn btn-outline-warning rounded-pill px-4">Verify a Certificate</a>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle mb-0" style="--bs-table-bg: transparent;">
+                        <thead>
+                            <tr class="text-white-50 small text-uppercase fw-bold">
+                                <th>Certificate</th>
+                                <th>Company</th>
+                                <th>Standard</th>
+                                <th>Country</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for c in certificates %}
+                            <tr>
+                                <td class="fw-bold text-warning">{{ c.cert_no }}</td>
+                                <td>{{ c.company }}</td>
+                                <td><span class="badge bg-primary bg-opacity-25">{{ c.standard or '—' }}</span></td>
+                                <td class="text-white-50">{{ c.country or '—' }}</td>
+                                <td>
+                                    {% set status_color = 'success' if c.status == 'Valid' else 'danger' if c.status == 'Expired' else 'warning' %}
+                                    <span class="badge bg-{{ status_color }} bg-opacity-25 border border-{{ status_color }}">{{ c.status or 'Unknown' }}</span>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center text-white-50 py-5">
+                                    No registry records yet.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

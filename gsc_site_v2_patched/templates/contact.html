@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    /* Styling for the glass dark theme inputs */
+    .glass-input {
+        background: rgba(255, 255, 255, 0.05) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        color: white !important;
+    }
+    .glass-input:focus {
+        border-color: var(--primary-glow) !important;
+        box-shadow: 0 0 10px rgba(255, 193, 7, 0.3);
+    }
+    .glass-input option {
+        background: #070d19; /* Ensures dropdown text is visible on dark theme */
+    }
+</style>
+
+<div class="container py-5 animate__animated animate__fadeIn">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="glass-card p-5 border-warning border-opacity-10 shadow-lg">
+                <div class="text-center mb-4">
+                    {% if is_audit %}
+                        <i class="fas fa-clipboard-check fa-3x text-warning mb-3"></i>
+                        <h2 class="text-white fw-bold">Audit <span class="text-warning">Booking</span></h2>
+                        <p class="text-white-50">Book a professional site inspection or certification audit.</p>
+                    {% else %}
+                        <i class="fas fa-calendar-check fa-3x text-warning mb-3"></i>
+                        <h2 class="text-white fw-bold">Training <span class="text-warning">Inquiry</span></h2>
+                        <p class="text-white-50">Please fill out the form below to book your course.</p>
+                    {% endif %}
+                </div>
+
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="text-white-50 small">Full Name</label>
+                        <input type="text" name="name" class="form-control glass-input" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="text-white-50 small">Company Name</label>
+                        <input type="text" name="company" class="form-control glass-input" placeholder="Mining / Industrial Entity" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="text-white-50 small">Work Email</label>
+                        <input type="email" name="email" class="form-control glass-input" placeholder="email@company.com" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="text-white-50 small">Select Standard / Course</label>
+                        <select name="standard" class="form-select glass-input">
+                            <option>ISO 45001:2018 (HSE)</option>
+                            <option>ISO 9001:2015 (Quality)</option>
+                            <option>ISO 14001:2015 (Environment)</option>
+                            <option value="ISO 22000">ISO 22000 (Food Safety Management)</option>
+                            <option>IMS Integrated Auditor</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100 py-3 fw-bold rounded-pill mt-4 shadow-gold-glow">
+                        {% if is_audit %}REQUEST SITE INSPECTION{% else %}SEND BOOKING REQUEST{% endif %}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

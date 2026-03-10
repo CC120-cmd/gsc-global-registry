@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container py-5 animate__animated animate__fadeIn">
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-5 fw-bold text-white mb-2">System <span class="text-warning">Control</span></h1>
+            <p class="text-white-50">Manage global certifications and authority credentials</p>
+        </div>
+    </div>
+
+    <div class="row g-5">
+        <div class="col-lg-4">
+            <div class="glass-card p-4 border-warning border-opacity-10 h-100 shadow-lg">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="bg-warning bg-opacity-10 p-3 rounded-3 me-3">
+                        <i class="fas fa-plus text-warning fs-4"></i>
+                    </div>
+                    <h4 class="fw-bold text-white mb-0">New Entry</h4>
+                </div>
+
+                <form method="POST">
+                    <div class="form-floating mb-3">
+                        <input name="cert_no" id="certNo" placeholder="CERT NO" class="form-control glass-input" required>
+                        <label for="certNo">Certificate Number</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input name="company" id="compName" placeholder="COMPANY" class="form-control glass-input" required>
+                        <label for="compName">Company Name</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input name="standard" id="stdName" placeholder="STANDARD" class="form-control glass-input">
+                        <label for="stdName">ISO Standard</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input name="country" id="country" placeholder="COUNTRY" class="form-control glass-input" value="Tanzania">
+                        <label for="country">Country</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <select name="status" id="status" class="form-select glass-input">
+                            <option value="Valid" selected>Valid</option>
+                            <option value="Expired">Expired</option>
+                            <option value="Suspended">Suspended</option>
+                        </select>
+                        <label for="status">Status</label>
+                    </div>
+
+                    <div class="row g-2 mb-4">
+                        <div class="col-6">
+                            <div class="form-floating">
+                                <input type="date" name="issue_date" id="issueDate" class="form-control glass-input" required>
+                                <label for="issueDate">Issue Date</label>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-floating">
+                                <input type="date" name="expiry_date" id="expiryDate" class="form-control glass-input" required>
+                                <label for="expiryDate">Expiry Date</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100 py-3 fw-bold rounded-3 shadow-warning">
+                        <i class="fas fa-database me-2"></i>ADD TO REGISTRY
+                    </button>
+                </form>
+
+                <div class="mt-4 text-center">
+                    <a href="/logout" class="btn btn-outline-light btn-sm rounded-pill px-4">Logout</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="glass-card p-4 h-100 shadow-lg border-white border-opacity-5">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="fw-bold text-white mb-0">Live Registry</h4>
+                    <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-2">
+                        <i class="fas fa-circle me-1 small"></i> System Active
+                    </span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle custom-table">
+                        <thead>
+                            <tr class="text-white small text-uppercase fw-bold">
+                                <th>Ref No.</th>
+                                <th>Client</th>
+                                <th>Scope</th>
+                                <th>Status</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-white">
+                            {% for c in certs %}
+                            <tr>
+                                <td class="fw-bold text-warning">{{ c.cert_no }}</td>
+                                <td class="text-white">{{ c.company }}</td>
+                                <td><span class="badge rounded-pill bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25">{{ c.standard or '—' }}</span></td>
+                                <td>
+                                    {% set status_color = 'success' if c.status == 'Valid' else 'danger' if c.status == 'Expired' else 'warning' %}
+                                    <span class="badge bg-{{ status_color }} bg-opacity-25 border border-{{ status_color }}">{{ c.status or 'Unknown' }}</span>
+                                </td>
+                                <td class="text-end">
+                                    <form method="POST" action="/delete/{{ c.id }}" style="display:inline;" onsubmit="return confirm('Delete this record?')">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger border-0 rounded-circle">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* --- GLASSMORPHISM INPUTS --- */
+    .glass-input {
+        background: rgba(255, 255, 255, 0.05) !important;
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        color: #ffffff !important;
+        border-radius: 12px !important;
+        transition: all 0.3s ease;
+    }
+
+    .glass-input:focus {
+        background: rgba(255, 255, 255, 0.1) !important;
+        border-color: #ffc107 !important;
+        box-shadow: 0 0 15px rgba(255, 193, 7, 0.3) !important;
+    }
+
+    /* --- FLOATING LABELS CONTRAST FIX --- */
+    /* This ensures labels are visible against the dark background */
+    .form-floating label {
+        color: rgba(255, 255, 255, 0.8) !important;
+        opacity: 1 !important;
+    }
+
+    /* Transition for when user clicks into the box */
+    .form-floating > .form-control:focus ~ label,
+    .form-floating > .form-control:not(:placeholder-shown) ~ label,
+    .form-floating > .form-select ~ label {
+        color: #ffc107 !important;
+        font-weight: bold;
+        transform: scale(0.85) translateY(-0.75rem) translateX(0.15rem);
+    }
+
+    /* --- DATE PICKER ICON --- */
+    .glass-input::-webkit-calendar-picker-indicator {
+        filter: invert(1) brightness(1); /* Makes the calendar icon white */
+        cursor: pointer;
+    }
+
+    /* --- TABLE VISIBILITY --- */
+    .custom-table {
+        background: transparent !important;
+    }
+
+    .custom-table thead th {
+        color: #ffffff !important;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.1) !important;
+        padding-bottom: 15px;
+    }
+
+    .custom-table tbody tr td {
+        color: #ffffff !important;
+        padding: 1.2rem 0.75rem !important;
+        background: transparent !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    }
+
+    .custom-table tbody tr:hover {
+        background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* --- DROPDOWN OPTION FIX --- */
+    select.glass-input option {
+        background-color: #1a1a2e; /* Dark background for dropdown items */
+        color: white;
+    }
+
+    /* --- BUTTON GLOW --- */
+    .shadow-warning {
+        box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+        transition: 0.3s;
+    }
+
+    .shadow-warning:hover {
+        box-shadow: 0 6px 20px rgba(255, 193, 7, 0.5);
+        transform: translateY(-2px);
+    }
+</style>
+
+{% endblock %}

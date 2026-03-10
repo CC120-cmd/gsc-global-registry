@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row animate__animated animate__fadeIn">
+    <div class="col-lg-8 mx-auto text-center mb-5">
+        <h1 class="display-4 fw-800 text-white mb-3">Accreditation & <span style="color: var(--primary-glow);">Authority</span></h1>
+        <p class="lead text-white-50">GSC Global is a recognized Certification Body operating under strict international protocols to provide industrial, mining, and quality audits.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="glass-card p-4 h-100">
+            <h3 class="text-white mb-4"><i class="fas fa-file-contract text-warning me-2"></i> Our Certification Scope</h3>
+            <div class="mb-4">
+                <p class="text-white-50">GSC Global is structured to perform audits and certifications in accordance with <strong>ISO/IEC 17021-1:2015</strong>.</p>
+            </div>
+
+            <div class="list-group list-group-flush bg-transparent">
+                <div class="list-group-item bg-transparent text-white border-bottom border-secondary py-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-0">ISO 9001:2015</h5>
+                            <small class="text-white-50">Quality Management Systems (QMS)</small>
+                        </div>
+                        <span class="badge rounded-pill bg-warning text-dark">Authorized Path</span>
+                    </div>
+                </div>
+                <div class="list-group-item bg-transparent text-white border-bottom border-secondary py-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-0">ISO 14001:2015</h5>
+                            <small class="text-white-50">Environmental Management Systems (EMS)</small>
+                        </div>
+                        <span class="badge rounded-pill bg-warning text-dark">Authorized Path</span>
+                    </div>
+                </div>
+                <div class="list-group-item bg-transparent text-white border-bottom border-secondary py-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-0">ISO 45001:2018</h5>
+                            <small class="text-white-50">Occupational Health & Safety (OH&S)</small>
+                        </div>
+                        <span class="badge rounded-pill bg-warning text-dark">Authorized Path</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="glass-card p-4 mb-4 border-warning border-opacity-25">
+            <h4 class="text-white"><i class="fas fa-balance-scale text-warning me-2"></i> Statement of Impartiality</h4>
+            <p class="small text-white-50 mt-3">
+                As a certification body, GSC Global maintains absolute impartiality. We manage conflicts of interest to ensure that the certificates we issue carry the full weight of objective compliance.
+            </p>
+        </div>
+
+        <div class="glass-card p-4 text-center">
+            <i class="fas fa-shield-check fa-3x text-warning mb-3"></i>
+            <h4 class="text-white">Verify Client Status</h4>
+            <p class="text-white-50 small">Verify the validity of a certificate issued by GSC Global to one of our clients.</p>
+            <a href="/verify" class="btn btn-outline-warning rounded-pill px-4 mt-2">Search Registry</a>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5 animate__animated animate__fadeInUp">
+    <div class="col-12">
+        <div class="glass-card p-5 border-warning border-opacity-10" style="background: linear-gradient(135deg, rgba(255,193,7,0.05) 0%, rgba(255,255,255,0.02) 100%);">
+            <div class="row align-items-center">
+                <div class="col-md-3 text-center mb-4 mb-md-0">
+                    <i class="fas fa-university fa-6x text-warning"></i>
+                </div>
+                <div class="col-md-9 border-start border-secondary border-opacity-25 ps-md-5">
+                    <h2 class="text-white mb-3">GSC Global Accreditation Credentials</h2>
+                    <p class="text-white-50">Official authority documents authorizing GSC Global to conduct audits and certifications.</p>
+
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a href="{{ url_for('static', filename='docs/qms_accreditation.pdf') }}" target="_blank" class="cert-link glass-card p-3 border-secondary text-center text-decoration-none">
+                            <i class="fas fa-file-pdf fa-2x text-danger mb-2"></i>
+                            <div class="small fw-bold text-white">QMS AUTHORITY</div>
+                            <div class="text-warning small mt-1"><i class="fas fa-external-link-alt me-1"></i>VIEW PDF</div>
+                        </a>
+
+                        <a href="{{ url_for('static', filename='docs/hse_accreditation.pdf') }}" target="_blank" class="cert-link glass-card p-3 border-secondary text-center text-decoration-none">
+                            <i class="fas fa-file-pdf fa-2x text-danger mb-2"></i>
+                            <div class="small fw-bold text-white">HSE AUTHORITY</div>
+                            <div class="text-warning small mt-1"><i class="fas fa-external-link-alt me-1"></i>VIEW PDF</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5 animate__animated animate__fadeInUp">
+    <div class="col-12">
+        <div class="glass-card p-5">
+            <h3 class="text-white text-center mb-5">The Certification Lifecycle</h3>
+            
+            <div class="row text-center g-4">
+                <div class="col-md-3">
+                    <div class="p-3">
+                        <h1 class="display-6 text-warning">01</h1>
+                        <h6 class="text-white">Application</h6>
+                        <p class="small text-white-50">Evaluation of client scope and industrial requirements.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 border-start border-secondary">
+                    <div class="p-3">
+                        <h1 class="display-6 text-warning">02</h1>
+                        <h6 class="text-white">Stage 1 Audit</h6>
+                        <p class="small text-white-50">Detailed document review and readiness assessment.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 border-start border-secondary">
+                    <div class="p-3">
+                        <h1 class="display-6 text-warning">03</h1>
+                        <h6 class="text-white">Stage 2 Audit</h6>
+                        <p class="small text-white-50">On-site verification of compliance and safety.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 border-start border-secondary">
+                    <div class="p-3">
+                        <h1 class="display-6 text-warning">04</h1>
+                        <h6 class="text-white">Issuance</h6>
+                        <p class="small text-white-50">Technical approval and issuance of GSC Certificate.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .cert-link {
+        width: 180px;
+        transition: all 0.3s ease;
+        background: rgba(255, 255, 255, 0.03) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    }
+
+    .cert-link:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.08) !important;
+        border-color: #ffc107 !important;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .cert-link i.fa-file-pdf {
+        filter: drop-shadow(0 0 5px rgba(220, 53, 69, 0.4));
+    }
+</style>
+
+{% endblock %}

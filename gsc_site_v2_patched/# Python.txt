@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Database (Crucial for GSC)
+instance/
+*.db
+*.sqlite3
+
+# OS files
+.DS_Store

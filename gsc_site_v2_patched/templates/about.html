@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    
+    <div class="glass-card mb-5 overflow-hidden animate__animated animate__fadeIn position-relative" style="height: 350px;">
+        <img src="{{ url_for('static', filename='images/global-hub.jpg') }}" 
+             class="w-100 h-100" style="object-fit: cover; opacity: 0.3;" alt="Shipping Port">
+        <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
+            <h1 class="display-3 fw-bold tracking-tight">GLOBAL <span style="color: var(--primary-glow);">REACH</span></h1>
+            <p class="h5 fw-light text-white-50">Certifying Excellence Across Borders</p>
+        </div>
+    </div>
+
+    <div class="row g-5 align-items-center">
+        <div class="col-lg-6 animate__animated animate__fadeInLeft">
+            <h2 class="fw-bold mb-4">Our Rigorous <span class="text-primary">Audit Process</span></h2>
+            <p class="lead text-white-75 mb-4">
+                At <strong>GSC Global Standards Certification</strong>, we don’t just check boxes.
+            </p>
+            <p class="text-white-50 mb-4">
+                Based in the United Kingdom, our auditors are on the ground globally, ensuring that safety and quality standards are physically met at every site inspection.
+            </p>
+            
+            <div class="glass-card p-4 border-primary" style="background: rgba(0, 212, 255, 0.05);">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-primary rounded-circle p-2 me-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                        <i class="fas fa-landmark text-dark"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0 fw-bold">UK Registered Entity</h6>
+                        <small class="text-white-50">Operating under British professional standards.</small>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="bg-warning rounded-circle p-2 me-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                        <i class="fas fa-hard-hat text-dark"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0 fw-bold">Field-Verified Compliance</h6>
+                        <small class="text-white-50">Actual on-site auditing, not just desktop reviews.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 animate__animated animate__fadeInRight">
+            <div class="glass-card p-2 shadow-lg">
+                <img src="{{ url_for('static', filename='images/site-audit.jpg') }}" 
+                     class="img-fluid rounded-4" alt="Site Inspection Audit">
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
